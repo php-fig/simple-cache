@@ -2,6 +2,9 @@
 
 namespace Psr\SimpleCache;
 
+use DateInterval;
+use Time\Duration;
+
 interface CacheInterface
 {
     /**
@@ -20,18 +23,18 @@ interface CacheInterface
     /**
      * Persists data in the cache, uniquely referenced by a key with an optional expiration TTL time.
      *
-     * @param string                  $key   The key of the item to store.
-     * @param mixed                   $value The value of the item to store, must be serializable.
-     * @param null|int|\Time\Duration $ttl   Optional. The TTL value of this item. If no value is sent and
-     *                                       the driver supports TTL then the library may set a default value
-     *                                       for it or let the driver take care of that.
+     * @param string                         $key   The key of the item to store.
+     * @param mixed                          $value The value of the item to store, must be serializable.
+     * @param null|int|Duration|DateInterval $ttl   Optional. The TTL value of this item. If no value is sent and
+     *                                              the driver supports TTL then the library may set a default value
+     *                                              for it or let the driver take care of that.
      *
      * @return bool True on success and false on failure.
      *
      * @throws \Psr\SimpleCache\InvalidArgumentException
      *   MUST be thrown if the $key string is not a legal value.
      */
-    public function set(string $key, mixed $value, null|int|\Time\Duration $ttl = null): bool;
+    public function set(string $key, mixed $value, null|int|Duration|DateInterval $ttl = null): bool;
 
     /**
      * Delete an item from the cache by its unique key.
@@ -69,10 +72,10 @@ interface CacheInterface
     /**
      * Persists a set of key => value pairs in the cache, with an optional TTL.
      *
-     * @param iterable                $values A list of key => value pairs for a multiple-set operation.
-     * @param null|int|\Time\Duration $ttl    Optional. The TTL value of this item. If no value is sent and
-     *                                        the driver supports TTL then the library may set a default value
-     *                                        for it or let the driver take care of that.
+     * @param iterable                       $values A list of key => value pairs for a multiple-set operation.
+     * @param null|int|Duration|DateInterval $ttl    Optional. The TTL value of this item. If no value is sent and
+     *                                               the driver supports TTL then the library may set a default value
+     *                                               for it or let the driver take care of that.
      *
      * @return bool True on success and false on failure.
      *
@@ -80,7 +83,7 @@ interface CacheInterface
      *   MUST be thrown if $values is neither an array nor a Traversable,
      *   or if any of the $values are not a legal value.
      */
-    public function setMultiple(iterable $values, null|int|\Time\Duration $ttl = null): bool;
+    public function setMultiple(iterable $values, null|int|Duration|DateInterval $ttl = null): bool;
 
     /**
      * Deletes multiple cache items in a single operation.
